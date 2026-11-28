@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+/* =======================================================
+   HEADING TYPOGRAPHY — Agency FB + Increased Sizes
+   ======================================================= */
+@font-face {
+  font-family: 'Agency FB Fallback';
+  src: local('Agency FB'), local('AgencyFB-Bold'), local('AgencyFB-Reg');
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: "Agency FB", "Agency FB Fallback", "Space Grotesk", -apple-system, sans-serif !important;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+}
+
+h1, .text-h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0.02em;
+}
+
+h2, .text-h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem) !important;
+  line-height: 1.15 !important;
+}
+
+h3, .text-h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem) !important;
+  line-height: 1.25 !important;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #ffffff;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+/* 3D Perspective Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* 3D Carousel transitions */
+.carousel-card {
+  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* Crisp Clean Panels (Refined without excessive glowing) */
+.glass-panel-3d {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+}
+
+.glass-panel-3d:hover {
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+/* Floating Animations */
+@keyframes codeFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) translateX(-10px) rotate(-3deg) scale(0.9);
+  }
+  10% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateY(-15px) translateX(10px) rotate(2deg) scale(1);
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) translateX(-5px) rotate(-2deg) scale(0.9);
+  }
+}
+
+.animate-code-float {
+  animation: codeFloat linear infinite;
+}
+
+@keyframes bracketDrift {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.5;
+  }
+  25% {
+    transform: translateY(-16px) translateX(6px) rotate(4deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-8px) translateX(-5px) rotate(-2deg);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translateY(-20px) translateX(9px) rotate(6deg);
+    opacity: 0.6;
+  }
+}
+
+.animate-bracket-drift {
+  animation: bracketDrift ease-in-out infinite;
+}
+
+@keyframes terminalCursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.animate-terminal-cursor {
+  animation: terminalCursor 0.7s step-end infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.code-font {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.stack-card-3d {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.stack-card-3d:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+}

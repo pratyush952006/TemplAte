@@ -1,0 +1,23 @@
+{
+  "name": "template-generator-monorepo",
+  "version": "1.0.0",
+  "description": "templAte - Universal Customizable Code Template Generator",
+  "scripts": {
+    "install:server": "cd server && npm install",
+    "install:client": "cd client && npm install",
+    "install:all": "npm run install:server && npm run install:client",
+    "build:client": "cd client && npm run build",
+    "start": "node server/server.js",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev"
+  },
+  "keywords": [
+    "template",
+    "code-generator",
+    "scaffolding",
+    "mvc",
+    "developer-tools"
+  ],
+  "author": "templAte Team",
+  "license": "MIT"
+}
